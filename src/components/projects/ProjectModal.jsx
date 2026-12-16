@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { X, Github, ExternalLink, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { X, Github, ExternalLink, CheckCircle2, ShieldCheck, Lightbulb } from 'lucide-react';
 import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
 import { motionTokens } from '../../design-system/tokens';
@@ -31,27 +31,25 @@ export function ProjectModal({ project, onClose }) {
       onClose={onClose}
       onClick={handleBackdropClick}
       aria-labelledby="project-modal-title"
-      className="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-2xl border border-border-default bg-bg-card p-0 text-text-primary shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm"
+      className="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-2xl border border-border-default bg-bg-card p-0 text-evergreen shadow-2xl backdrop:bg-evergreen/50"
     >
       {project && (
         <motion.div
           key={project.id}
-          initial={{ opacity: 0, y: 10, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: motionTokens.duration.base, ease: motionTokens.ease.outExpo }}
           className="max-h-[85vh] overflow-y-auto p-6 sm:p-8 space-y-6"
         >
           {/* Header */}
-          <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-5">
+          <div className="flex items-start justify-between gap-4 border-b border-border-default pb-5">
             <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant={project.accent === 'cyan' ? 'cyan' : 'violet'} mono>
-                  {project.number} · {project.architecture}
-                </Badge>
-              </div>
+              <Badge variant="accent" mono>
+                {project.number} · {project.architecture}
+              </Badge>
               <h2
                 id="project-modal-title"
-                className="font-display text-2xl font-bold text-text-primary sm:text-3xl"
+                className="font-display text-2xl font-bold text-evergreen sm:text-3xl"
               >
                 {project.title}
               </h2>
@@ -62,20 +60,38 @@ export function ProjectModal({ project, onClose }) {
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-bg-secondary text-text-secondary transition-colors hover:border-border-default hover:text-text-primary"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border-default bg-bg-primary text-text-secondary transition-colors hover:border-accent hover:text-evergreen cursor-pointer"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
 
-          {/* Description */}
-          <p className="text-sm leading-relaxed text-text-secondary sm:text-base">
-            {project.description}
-          </p>
+          {/* Full Description */}
+          <div className="space-y-2">
+            <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-text-muted">
+              Overview
+            </h3>
+            <p className="text-sm leading-relaxed text-text-secondary sm:text-base">
+              {project.description}
+            </p>
+          </div>
+
+          {/* Problem It Solves */}
+          {project.problemSolved && (
+            <div className="rounded-xl border border-beige bg-bg-sand p-4 space-y-1.5">
+              <div className="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-wider text-moss">
+                <Lightbulb className="h-4 w-4 text-terracotta" aria-hidden="true" />
+                Problem It Solves
+              </div>
+              <p className="text-sm leading-relaxed text-text-primary">
+                {project.problemSolved}
+              </p>
+            </div>
+          )}
 
           {/* All Key Features */}
           <div className="space-y-3">
-            <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-accent-cyan">
+            <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-moss">
               Key Features
             </h3>
             <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -85,7 +101,7 @@ export function ProjectModal({ project, onClose }) {
                   className="flex items-start gap-2.5 text-sm leading-relaxed text-text-secondary"
                 >
                   <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-accent-violet"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-accent"
                     aria-hidden="true"
                   />
                   <span>{feature}</span>
@@ -94,12 +110,12 @@ export function ProjectModal({ project, onClose }) {
             </ul>
           </div>
 
-          {/* Security & Infrastructure */}
+          {/* Architecture & Implementation */}
           {project.securityNotes?.length > 0 && (
-            <div className="rounded-xl border border-border-subtle bg-bg-secondary/70 p-4 space-y-2.5">
-              <div className="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-wider text-text-primary">
-                <ShieldCheck className="h-4 w-4 text-accent-cyan" aria-hidden="true" />
-                Architecture &amp; Security
+            <div className="rounded-xl border border-border-default bg-bg-primary p-4 space-y-2.5">
+              <div className="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-wider text-evergreen">
+                <ShieldCheck className="h-4 w-4 text-accent" aria-hidden="true" />
+                Architecture &amp; Implementation
               </div>
               <ul className="space-y-1.5 text-sm text-text-secondary">
                 {project.securityNotes.map((note) => (
@@ -109,10 +125,10 @@ export function ProjectModal({ project, onClose }) {
             </div>
           )}
 
-          {/* Full Tech Stack */}
+          {/* Complete Technology Stack */}
           <div className="space-y-3">
             <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-text-muted">
-              Technology Stack
+              Complete Technology Stack
             </h3>
             <div className="flex flex-wrap gap-2">
               {project.tech.map((item) => (
@@ -124,7 +140,7 @@ export function ProjectModal({ project, onClose }) {
           </div>
 
           {/* Actions */}
-          <div className="flex flex-wrap items-center gap-3 border-t border-border-subtle pt-5">
+          <div className="flex flex-wrap items-center gap-3 border-t border-border-default pt-5">
             <Button
               variant="secondary"
               size="md"

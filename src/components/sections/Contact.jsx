@@ -73,7 +73,7 @@ export function Contact() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback: ignore if clipboard API is unavailable
+      // Ignore if clipboard API is unavailable
     }
   };
 
@@ -121,20 +121,15 @@ export function Contact() {
   };
 
   const inputClasses =
-    'w-full rounded-xl border border-border-default bg-bg-secondary/90 px-4 py-3 text-sm text-text-primary placeholder:text-text-muted transition-[border-color,box-shadow,background-color] duration-200 ease-out hover:border-border-strong focus:border-accent-cyan focus:bg-bg-secondary focus:ring-2 focus:ring-accent-cyan/25 focus:outline-none';
+    'w-full rounded-lg border border-border-default bg-bg-primary px-4 py-3 text-sm text-evergreen placeholder:text-text-muted transition-[border-color,box-shadow,background-color] duration-200 ease-out hover:border-border-strong focus:border-moss focus:bg-bg-card focus:ring-2 focus:ring-accent/20 focus:outline-none';
 
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 relative overflow-hidden py-20 sm:py-28"
+      className="scroll-mt-20 border-t border-border-default bg-sage-muted/55 py-16 sm:py-24"
     >
-      {/* Subtle violet/blue ambient lighting behind Contact */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[420px] bg-[radial-gradient(ellipse_65%_55%_at_50%_100%,rgba(99,102,241,0.16),rgba(34,211,238,0.06)_50%,transparent_75%)]"
-      />
-      <Container className="relative space-y-12">
+      <Container className="space-y-12">
         <SectionHeader
           id="contact-heading"
           eyebrow="07 / Contact"
@@ -144,11 +139,11 @@ export function Contact() {
 
         <AnimatedReveal>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
-            {/* Direct Contact Details */}
-            <Card className="lg:col-span-5 flex flex-col justify-between gap-8">
+            {/* Direct Contact Details — Warm Ivory Surface */}
+            <Card surface="ivory" className="lg:col-span-5 flex flex-col justify-between gap-8">
               <div className="space-y-6">
                 <div className="space-y-2">
-                  <h3 className="font-display text-xl font-semibold text-text-primary">
+                  <h3 className="font-display text-xl font-semibold text-evergreen">
                     Direct Contact
                   </h3>
                   <p className="text-sm leading-relaxed text-text-secondary">
@@ -159,21 +154,21 @@ export function Contact() {
 
                 <div className="space-y-4">
                   {/* Email Box */}
-                  <div className="rounded-xl border border-border-subtle bg-bg-secondary/80 p-4 space-y-2">
+                  <div className="rounded-lg border border-border-default bg-bg-sand/65 p-4 space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-text-muted">
-                        <Mail className="h-3.5 w-3.5 text-accent-cyan" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-text-secondary">
+                        <Mail className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
                         Email
                       </span>
                       <button
                         type="button"
                         onClick={handleCopyEmail}
-                        className="inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-bg-card px-2.5 py-1 font-mono text-[11px] text-text-secondary transition-colors hover:border-border-default hover:text-text-primary"
+                        className="inline-flex items-center gap-1 rounded-md border border-border-default bg-bg-card px-2.5 py-1 font-mono text-[11px] text-text-secondary transition-colors hover:border-accent hover:text-evergreen cursor-pointer"
                         aria-label="Copy email address"
                       >
                         {copied ? (
                           <>
-                            <Check className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                            <Check className="h-3 w-3 text-moss" aria-hidden="true" />
                             Copied
                           </>
                         ) : (
@@ -186,19 +181,19 @@ export function Contact() {
                     </div>
                     <a
                       href={`mailto:${profile.email}`}
-                      className="block font-medium text-text-primary transition-colors hover:text-accent-cyan break-all"
+                      className="block font-medium text-evergreen transition-colors hover:text-accent break-all"
                     >
                       {profile.email}
                     </a>
                   </div>
 
                   {/* Location Box */}
-                  <div className="rounded-xl border border-border-subtle bg-bg-secondary/80 p-4 space-y-1.5">
-                    <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-text-muted">
-                      <MapPin className="h-3.5 w-3.5 text-accent-violet" aria-hidden="true" />
+                  <div className="rounded-lg border border-border-default bg-bg-sand/65 p-4 space-y-1.5">
+                    <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-text-secondary">
+                      <MapPin className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
                       Location
                     </span>
-                    <p className="text-sm font-medium text-text-primary">{profile.location}</p>
+                    <p className="text-sm font-medium text-evergreen">{profile.location}</p>
                   </div>
                 </div>
               </div>
@@ -214,13 +209,13 @@ export function Contact() {
                     return (
                       <Button
                         key={social.key}
-                        variant="secondary"
+                        variant="outline"
                         size="sm"
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        <Icon className="h-4 w-4 text-accent-cyan" aria-hidden="true" />
+                        <Icon className="h-4 w-4 text-accent" aria-hidden="true" />
                         {social.label}
                       </Button>
                     );
@@ -229,8 +224,8 @@ export function Contact() {
               </div>
             </Card>
 
-            {/* Contact Form */}
-            <Card className="lg:col-span-7">
+            {/* Contact Form — Warm Ivory Surface */}
+            <Card surface="ivory" className="lg:col-span-7">
               <motion.form
                 onSubmit={handleSubmit}
                 noValidate
@@ -256,7 +251,7 @@ export function Contact() {
                   <div className="space-y-2">
                     <label
                       htmlFor="contact-name"
-                      className="block text-sm font-medium text-text-primary"
+                      className="block text-sm font-medium text-evergreen"
                     >
                       Name
                     </label>
@@ -278,7 +273,7 @@ export function Contact() {
                   <div className="space-y-2">
                     <label
                       htmlFor="contact-email"
-                      className="block text-sm font-medium text-text-primary"
+                      className="block text-sm font-medium text-evergreen"
                     >
                       Email
                     </label>
@@ -300,7 +295,7 @@ export function Contact() {
                 <div className="space-y-2">
                   <label
                     htmlFor="contact-subject"
-                    className="block text-sm font-medium text-text-primary"
+                    className="block text-sm font-medium text-evergreen"
                   >
                     Subject
                   </label>
@@ -321,7 +316,7 @@ export function Contact() {
                 <div className="space-y-2">
                   <label
                     htmlFor="contact-message"
-                    className="block text-sm font-medium text-text-primary"
+                    className="block text-sm font-medium text-evergreen"
                   >
                     Message
                   </label>
@@ -349,16 +344,16 @@ export function Contact() {
                       exit={{ opacity: 0, y: -4 }}
                       transition={{ duration: 0.2 }}
                       role={feedback.type === 'error' ? 'alert' : 'status'}
-                      className={`flex items-start gap-2.5 rounded-xl border p-3.5 text-sm ${
+                      className={`flex items-start gap-2.5 rounded-lg border p-3.5 text-sm ${
                         feedback.type === 'success'
-                          ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                          : 'border-rose-500/30 bg-rose-500/10 text-rose-300'
+                          ? 'border-moss/40 bg-bg-sage text-evergreen'
+                          : 'border-terracotta bg-terracotta/15 text-evergreen'
                       }`}
                     >
                       {feedback.type === 'success' ? (
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden="true" />
                       ) : (
-                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-terracotta" aria-hidden="true" />
                       )}
                       <span>{feedback.message}</span>
                     </motion.div>

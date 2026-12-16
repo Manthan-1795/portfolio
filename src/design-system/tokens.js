@@ -1,25 +1,32 @@
 /**
- * Centralized Design System & Motion Tokens
+ * Centralized Design System & Bottom-to-Top Motion Tokens
  */
 
 export const colors = {
   bg: {
-    primary: '#0B1020',
-    secondary: '#11182B',
-    card: '#171F35',
-    elevated: '#1E2844',
+    primary: '#E5EBD9',
+    sage: '#D2DDC3',
+    sand: '#F0E4D2',
+    card: '#F5F3E9',
+    secondary: '#EAE6D7',
+  },
+  greens: {
+    sageMuted: '#A8B995',
+    sageAccent: '#8FA47B',
+    olive: '#758765',
+    moss: '#455641',
+    evergreen: '#29352B',
+  },
+  supporting: {
+    terracotta: '#C58D70',
+    beige: '#D9C8AD',
+    border: '#C3CFB6',
   },
   text: {
-    primary: '#F8FAFC',
-    secondary: '#AAB4C8',
-    muted: '#7C88A1',
-  },
-  accent: {
-    violet: '#8B5CF6',
-    indigo: '#6366F1',
-    blue: '#3B82F6',
-    cyan: '#22D3EE',
-    lavender: '#C4B5FD',
+    primary: '#29352B',
+    secondary: '#52604E',
+    muted: '#77816F',
+    light: '#F5F3E9',
   },
 };
 
@@ -29,36 +36,16 @@ export const motionTokens = {
     standard: [0.4, 0, 0.2, 1],
   },
   duration: {
-    fast: 0.16,
-    base: 0.28,
-    slow: 0.5,
+    fast: 0.18,
+    base: 0.3,
+    reveal: 0.72,
   },
   spring: {
-    snappy: { type: 'spring', stiffness: 400, damping: 30 },
-    gentle: { type: 'spring', stiffness: 240, damping: 26 },
+    snappy: { type: 'spring', stiffness: 380, damping: 32 },
+    gentle: { type: 'spring', stiffness: 240, damping: 28 },
   },
   viewport: {
     once: true,
-    amount: 0.14,
-  },
-};
-
-export const sectionVariants = {
-  revealUp: {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
-    },
-  },
-  revealScale: {
-    hidden: { opacity: 0, scale: 0.97, y: 14 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      y: 0,
-      transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
-    },
+    amount: 0.16,
   },
 };

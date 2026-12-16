@@ -10,10 +10,14 @@ const iconMap = {
   email: Mail,
 };
 
-export function SocialLinks({ includeEmail = false, className = '' }) {
+export function SocialLinks({ includeEmail = false, darkSurface = false, className = '' }) {
   const links = includeEmail
     ? [...profile.socials, { label: 'Email', href: `mailto:${profile.email}`, key: 'email' }]
     : profile.socials;
+
+  const linkClasses = darkSurface
+    ? 'border-moss bg-moss/60 text-text-light hover:border-terracotta hover:bg-moss hover:text-white'
+    : 'border-border-default bg-bg-card text-text-secondary hover:border-accent hover:bg-bg-sand hover:text-evergreen';
 
   return (
     <ul className={`flex flex-wrap items-center gap-2 ${className}`}>
@@ -28,7 +32,7 @@ export function SocialLinks({ includeEmail = false, className = '' }) {
               aria-label={item.label}
               target={isExternal ? '_blank' : undefined}
               rel={isExternal ? 'noopener noreferrer' : undefined}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border-subtle bg-bg-card text-text-secondary transition-[color,border-color,background-color,transform] duration-150 hover:-translate-y-0.5 hover:border-accent-violet/40 hover:bg-bg-elevated hover:text-text-primary active:scale-95"
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-[color,border-color,background-color,transform] duration-150 hover:-translate-y-0.5 active:scale-95 ${linkClasses}`}
             >
               <Icon className="h-4 w-4" aria-hidden="true" />
             </a>

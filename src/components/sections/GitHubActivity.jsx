@@ -31,7 +31,7 @@ function formatRelativeDate(isoDate) {
 
 export function GitHubActivity() {
   const [state, setState] = useState({
-    status: 'loading', // 'loading' | 'success' | 'error'
+    status: 'loading',
     data: null,
     error: null,
   });
@@ -75,7 +75,7 @@ export function GitHubActivity() {
     <section
       id="github"
       aria-labelledby="github-heading"
-      className="scroll-mt-20 relative py-20 sm:py-28"
+      className="scroll-mt-20 bg-bg-primary py-16 sm:py-24"
     >
       <Container className="space-y-12">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -120,15 +120,15 @@ export function GitHubActivity() {
         {state.status === 'loading' && (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" aria-busy="true">
             {Array.from({ length: 6 }).map((_, idx) => (
-              <Card key={idx} className="space-y-4 animate-pulse">
-                <div className="h-5 w-1/2 rounded bg-white/10" />
+              <Card key={idx} surface="ivory" className="space-y-4 animate-pulse">
+                <div className="h-5 w-1/2 rounded bg-bg-sage" />
                 <div className="space-y-2">
-                  <div className="h-3.5 w-full rounded bg-white/5" />
-                  <div className="h-3.5 w-4/5 rounded bg-white/5" />
+                  <div className="h-3.5 w-full rounded bg-bg-sage" />
+                  <div className="h-3.5 w-4/5 rounded bg-bg-sage" />
                 </div>
                 <div className="flex gap-2 pt-2">
-                  <div className="h-6 w-16 rounded-full bg-white/10" />
-                  <div className="h-6 w-12 rounded-full bg-white/5" />
+                  <div className="h-6 w-16 rounded-md bg-bg-sage" />
+                  <div className="h-6 w-12 rounded-md bg-bg-sage" />
                 </div>
               </Card>
             ))}
@@ -137,11 +137,11 @@ export function GitHubActivity() {
 
         {/* Error / Rate Limit Fallback State */}
         {state.status === 'error' && (
-          <Card className="flex flex-col items-start justify-between gap-4 border-amber-500/30 bg-bg-card sm:flex-row sm:items-center">
+          <Card surface="sand" className="flex flex-col items-start justify-between gap-4 border-terracotta/50 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3">
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" aria-hidden="true" />
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-terracotta" aria-hidden="true" />
               <div className="space-y-1">
-                <h3 className="font-display text-base font-semibold text-text-primary">
+                <h3 className="font-display text-base font-semibold text-evergreen">
                   GitHub feed temporarily unavailable
                 </h3>
                 <p className="text-sm text-text-secondary">{state.error}</p>
@@ -167,9 +167,9 @@ export function GitHubActivity() {
 
         {/* Empty State */}
         {isEmpty && (
-          <Card className="flex flex-col items-center justify-center gap-3 py-12 text-center">
+          <Card surface="ivory" className="flex flex-col items-center justify-center gap-3 py-12 text-center">
             <FolderGit2 className="h-8 w-8 text-text-muted" aria-hidden="true" />
-            <p className="font-display text-base font-medium text-text-primary">
+            <p className="font-display text-base font-medium text-evergreen">
               No public repositories or recent events found.
             </p>
             <Button
@@ -188,7 +188,7 @@ export function GitHubActivity() {
         {state.status === 'success' && state.data && !isEmpty && (
           <AnimatedReveal className="space-y-8">
             {/* Profile Summary Strip */}
-            <Card padding="p-4 sm:p-5" className="flex flex-wrap items-center justify-between gap-4">
+            <Card surface="sand" padding="p-4 sm:p-5" className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
                 {state.data.profile.avatarUrl && (
                   <img
@@ -201,24 +201,24 @@ export function GitHubActivity() {
                   />
                 )}
                 <div>
-                  <p className="font-display text-base font-semibold text-text-primary">
+                  <p className="font-display text-base font-semibold text-evergreen">
                     {state.data.profile.name}
                   </p>
-                  <p className="font-mono text-xs text-text-muted">
+                  <p className="font-mono text-xs text-text-secondary">
                     @{state.data.profile.login}
                   </p>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5">
-                <Badge variant="violet" mono>
+                <Badge variant="moss" mono>
                   {state.data.profile.publicRepos} Public Repos
                 </Badge>
-                <Badge variant="cyan" mono>
+                <Badge variant="default" mono>
                   {state.data.profile.followers} Followers
                 </Badge>
                 {state.data.rateLimited && (
-                  <Badge variant="outline" mono>
+                  <Badge variant="terracotta" mono>
                     Cached (Rate Limit Fallback)
                   </Badge>
                 )}
@@ -232,6 +232,7 @@ export function GitHubActivity() {
                   <Card
                     key={repo.id}
                     interactive
+                    surface="ivory"
                     className="flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-2.5">
@@ -240,7 +241,7 @@ export function GitHubActivity() {
                           href={repo.htmlUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-display text-base font-semibold text-text-primary transition-colors hover:text-accent-cyan break-words"
+                          className="font-display text-base font-semibold text-evergreen transition-colors hover:text-accent break-words"
                         >
                           {repo.name}
                         </a>
@@ -257,12 +258,12 @@ export function GitHubActivity() {
                     <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-3 text-xs text-text-muted">
                       <div className="flex items-center gap-3">
                         {repo.language && (
-                          <Badge variant="default" mono>
+                          <Badge variant="accent" mono>
                             {repo.language}
                           </Badge>
                         )}
                         <span className="inline-flex items-center gap-1" title="Stars">
-                          <Star className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+                          <Star className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
                           {repo.stars}
                         </span>
                         <span className="inline-flex items-center gap-1" title="Forks">
@@ -283,9 +284,9 @@ export function GitHubActivity() {
 
             {/* Recent Public Events */}
             {state.data.events.length > 0 && (
-              <Card className="space-y-4">
+              <Card surface="ivory" className="space-y-4">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-base font-semibold text-text-primary">
+                  <h3 className="font-display text-base font-semibold text-evergreen">
                     Recent Repository Activity
                   </h3>
                   <span className="font-mono text-xs text-text-muted">Public Events</span>
@@ -298,7 +299,7 @@ export function GitHubActivity() {
                     >
                       <div className="flex items-center gap-2.5 text-text-secondary">
                         <GitCommitHorizontal
-                          className="h-4 w-4 shrink-0 text-accent-violet"
+                          className="h-4 w-4 shrink-0 text-accent"
                           aria-hidden="true"
                         />
                         <span>
@@ -307,7 +308,7 @@ export function GitHubActivity() {
                             href={event.repoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-medium text-text-primary hover:text-accent-cyan"
+                            className="font-medium text-evergreen hover:text-accent"
                           >
                             {event.repo}
                           </a>
@@ -324,8 +325,6 @@ export function GitHubActivity() {
           </AnimatedReveal>
         )}
       </Container>
-
-      <div className="section-divider mt-20 sm:mt-24" aria-hidden="true" />
     </section>
   );
 }

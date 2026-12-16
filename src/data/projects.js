@@ -5,17 +5,17 @@ export const projects = [
     title: 'Electro Flux',
     subtitle: 'Industrial B2B Equipment Platform & CMS',
     architecture: 'React 18 · Firebase · Cloudinary',
+    image: null, // Replace with '/projects/electro-flux.png' when a screenshot is added
+    shortDescription:
+      'An industrial B2B platform for showcasing equipment, managing enquiries and streamlining product-related workflows.',
     description:
       'A modern industrial B2B web platform for Electro Flux Equipments Pvt. Ltd., showcasing magnetic equipment, electromagnets, magnetic separators, vibratory feeders, and industrial machinery with a full-featured admin CMS.',
+    problemSolved:
+      'Replaces static brochures and manual enquiry handling with a searchable equipment catalogue, product comparison, repair requests, and an internal CMS with lead status tracking.',
     githubUrl: 'https://github.com/Manthan-1795/productionelectrofluxeqipments.git',
     liveUrl: 'https://electro-flux.vercel.app/',
     accent: 'violet',
-    highlights: [
-      'Product catalogue, category browsing, product finder, and side-by-side comparison',
-      'Service & repair requests, enquiry/lead management with status tracking, and brochure downloads',
-      'Careers portal with resume uploads, plus blog, gallery, FAQs, and testimonials CMS',
-      'Browser Web Crypto API (AES-GCM & PBKDF2 in settingsCrypto.js), Firebase security rules, and randomized Firestore IDs',
-    ],
+    cardTech: ['React', 'Firebase', 'Cloudinary'],
     allFeatures: [
       'Product catalogue and category browsing',
       'Product finder and side-by-side comparison',
@@ -53,17 +53,17 @@ export const projects = [
     title: 'Prompt Doctor',
     subtitle: 'AI Prompt Diagnosis & Optimization Platform',
     architecture: 'React 19 · Express · MySQL · Groq (openai/gpt-oss-120b)',
+    image: null,
+    shortDescription:
+      'An AI-powered platform that diagnoses prompts, identifies weaknesses and recommends improvements.',
     description:
       'An AI-powered prompt diagnosis platform powered by openai/gpt-oss-120b via Groq that evaluates prompts, detects structural weaknesses, and prescribes actionable improvements.',
+    problemSolved:
+      'Helps users write clearer, safer, and more reliable AI prompts by diagnosing missing constraints, scoring prompt health, and providing guided lessons.',
     githubUrl: 'https://github.com/Manthan-1795/PromptDoctor.git',
     liveUrl: null,
     accent: 'cyan',
-    highlights: [
-      'Automated prompt diagnosis with health scores, symptoms, prescriptions, and improved prompt generation',
-      'Before-and-after prompt comparison, Prompt DNA visualizations, and prompt experiments',
-      'Built-in Prompt Security Scanner to flag injection and safety risks',
-      'Prompt Academy with 10 structured lessons, learning progress tracking, analytics, history, and achievements',
-    ],
+    cardTech: ['React', 'Express', 'MySQL', 'Groq'],
     allFeatures: [
       'AI-powered prompt diagnosis using openai/gpt-oss-120b via Groq API',
       'Prompt health scores with structured symptoms and prescriptions',
@@ -76,7 +76,7 @@ export const projects = [
     ],
     securityNotes: [
       'JWT authentication with bcryptjs password hashing',
-      'Prompt Security Scanner for detecting prompt vulnerabilities',
+      'Prompt Security Scanner for detecting prompt injection and safety risks',
       'Relational data modeling with MySQL and Sequelize ORM',
     ],
     tech: [
@@ -102,17 +102,17 @@ export const projects = [
     title: 'LibraNet',
     subtitle: 'Smart Library Management System',
     architecture: 'MERN Stack · Redux Toolkit · MongoDB',
+    image: null,
+    shortDescription:
+      'A full-stack library management system for book inventory, borrowing, returns and user management.',
     description:
       'A full-stack library management platform that digitizes library operations—covering searchable book inventory, borrowing workflows, automated overdue fine calculation, and admin oversight.',
+    problemSolved:
+      'Eliminates manual register tracking by automating 14-day book loans, overdue detection, ₹10/day fine calculation, and OTP-verified member accounts.',
     githubUrl: 'https://github.com/Manthan-1795/LibraNet.git',
     liveUrl: 'https://libranetonline.netlify.app/',
     accent: 'violet',
-    highlights: [
-      'OTP-based registration, JWT HTTP-only cookie authentication, and forgot/reset password via Nodemailer & Brevo',
-      'Searchable book catalogue with detailed views, reviews, and light/dark theme support',
-      '14-day borrowing period with automated overdue detection and ₹10/day late fee tracking',
-      'Admin dashboard for book CRUD, Cloudinary cover uploads via Multer, and user borrowing management',
-    ],
+    cardTech: ['React', 'Node.js', 'MongoDB', 'Cloudinary'],
     allFeatures: [
       'OTP-based email registration and forgot/reset password flow',
       'JWT cookie authentication with bcryptjs password hashing',
@@ -124,7 +124,7 @@ export const projects = [
       'Responsive UI with light and dark theme switching',
     ],
     securityNotes: [
-      'JWT cookie-based authentication and OTP verification',
+      'JWT HTTP-only cookie authentication and OTP verification',
       'Transactional email delivery via Nodemailer and Brevo',
       'Redux Toolkit state management with MongoDB & Mongoose persistence',
     ],
@@ -151,17 +151,17 @@ export const projects = [
     title: 'E-Learn',
     subtitle: 'Role-Based Online Learning Platform',
     architecture: 'React 19 · Express 5 · MySQL',
+    image: null,
+    shortDescription:
+      'A role-based online learning platform for managing courses, enrollments and video lessons.',
     description:
       'A role-based online learning management platform for administering courses, student accounts, enrollments, and time-bound video learning.',
+    problemSolved:
+      'Provides separate Admin and Student portals so instructors can manage courses and time-bound video access while students track their enrolled lessons.',
     githubUrl: 'https://github.com/Manthan-1795/E_Learn',
     liveUrl: 'https://learnonweb.netlify.app/',
-    accent: 'cyan',
-    highlights: [
-      'Separate Admin and Student authentication flows secured with JWT and crypto-js',
-      'Course creation, category filtering, student account creation, and enrollment management',
-      'Video management with time-bound video access control for enrolled students',
-      'Dedicated Student course dashboard, Admin dashboard, and profile/password management',
-    ],
+    accent: 'blue',
+    cardTech: ['React', 'Node.js', 'Express', 'MySQL'],
     allFeatures: [
       'Separate Admin and Student authentication with JWT',
       'Course creation, updates, and filtering',

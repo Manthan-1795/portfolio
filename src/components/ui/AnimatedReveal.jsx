@@ -1,11 +1,15 @@
 import { motion } from 'framer-motion';
 import { motionTokens } from '../../design-system/tokens';
 
+/**
+ * Consistent bottom-to-top scroll reveal (y: 40 -> 0, opacity: 0 -> 1).
+ * Triggers once when ~16% of the element enters the viewport.
+ */
 export function AnimatedReveal({
   children,
   className = '',
   delay = 0,
-  y = 14,
+  y = 40,
   as = 'div',
 }) {
   const Component = motion[as] ?? motion.div;
@@ -16,7 +20,7 @@ export function AnimatedReveal({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={motionTokens.viewport}
       transition={{
-        duration: motionTokens.duration.slow,
+        duration: motionTokens.duration.reveal,
         delay,
         ease: motionTokens.ease.outExpo,
       }}
@@ -27,7 +31,9 @@ export function AnimatedReveal({
   );
 }
 
-export function StaggerGroup({ children, className = '', stagger = 0.06 }) {
+export const ScrollReveal = AnimatedReveal;
+
+export function StaggerGroup({ children, className = '', stagger = 0.09 }) {
   return (
     <motion.div
       initial="hidden"
@@ -52,12 +58,12 @@ export function StaggerItem({ children, className = '' }) {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 12 },
+        hidden: { opacity: 0, y: 38 },
         visible: {
           opacity: 1,
           y: 0,
           transition: {
-            duration: motionTokens.duration.slow,
+            duration: motionTokens.duration.reveal,
             ease: motionTokens.ease.outExpo,
           },
         },

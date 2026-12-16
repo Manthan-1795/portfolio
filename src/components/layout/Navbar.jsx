@@ -25,7 +25,7 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 16);
+      setIsScrolled(window.scrollY > 12);
     };
 
     handleScroll();
@@ -48,14 +48,11 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <motion.header
-      initial={{ opacity: 0, y: -8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: motionTokens.duration.base, ease: motionTokens.ease.outExpo }}
-      className={`sticky top-0 z-50 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200 ${
+    <header
+      className={`sticky top-0 z-50 border-b transition-colors duration-200 ${
         isScrolled || mobileOpen
-          ? 'border-b border-border-subtle bg-bg-primary/90 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.35)]'
-          : 'border-b border-transparent bg-transparent'
+          ? 'border-border-default bg-bg-primary/95 shadow-[0_2px_12px_-4px_rgba(48,55,47,0.08)]'
+          : 'border-border-subtle bg-bg-primary'
       }`}
     >
       <a href="#main-content" className="skip-link">
@@ -66,10 +63,10 @@ export function Navbar() {
         {/* Left: Personal Logo & Name */}
         <a
           href="#home"
-          className="group inline-flex items-center gap-2.5 rounded-lg py-1 text-text-primary"
+          className="group inline-flex items-center gap-3 rounded-lg py-1 text-text-primary"
           aria-label={`${profile.shortName} — Back to top`}
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-default bg-bg-card font-display text-xs font-bold tracking-wider text-text-primary transition-colors duration-150 group-hover:border-accent-violet/60 group-hover:text-accent-cyan">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-default bg-bg-card font-display text-xs font-bold tracking-wider text-text-primary transition-colors duration-150 group-hover:border-accent group-hover:text-accent">
             {profile.monogram}
           </span>
           <span className="font-display text-sm font-semibold tracking-tight sm:text-base">
@@ -77,9 +74,9 @@ export function Navbar() {
           </span>
         </a>
 
-        {/* Center: Desktop Navigation */}
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
-          <ul className="flex items-center gap-1 rounded-full border border-border-subtle bg-bg-secondary/75 p-1">
+        {/* Center: Clean Editorial Navigation */}
+        <nav aria-label="Primary" className="hidden items-center lg:flex">
+          <ul className="flex items-center gap-2">
             {navLinks.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -87,19 +84,19 @@ export function Navbar() {
                   <a
                     href={item.href}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`relative block rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
+                    className={`relative block px-3 py-2 text-sm font-medium transition-colors duration-150 ${
                       isActive ? 'text-text-primary' : 'text-text-secondary hover:text-text-primary'
                     }`}
                   >
+                    {item.label}
                     {isActive && (
                       <motion.span
-                        layoutId="active-nav-pill"
+                        layoutId="active-nav-underline"
                         transition={motionTokens.spring.snappy}
-                        className="absolute inset-0 -z-10 rounded-full border border-accent-violet/30 bg-bg-card shadow-[0_0_16px_-4px_rgba(139,92,246,0.35)]"
+                        className="absolute inset-x-3 -bottom-[1px] h-[2px] rounded-full bg-accent"
                         aria-hidden="true"
                       />
                     )}
-                    {item.label}
                   </a>
                 </li>
               );
@@ -107,16 +104,14 @@ export function Navbar() {
           </ul>
         </nav>
 
-        {/* Right: Prominent CTA + Mobile Toggle */}
+        {/* Right: Let's Talk CTA + Mobile Toggle */}
         <div className="flex items-center gap-2.5">
           <Button
             variant="primary"
             size="sm"
             href="#contact"
             aria-current={activeId === 'contact' ? 'page' : undefined}
-            className={`hidden sm:inline-flex ${
-              activeId === 'contact' ? 'ring-2 ring-accent-cyan/50 ring-offset-2 ring-offset-bg-primary' : ''
-            }`}
+            className="hidden sm:inline-flex"
           >
             Let&apos;s Talk
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -129,7 +124,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border-subtle bg-bg-card text-text-secondary transition-colors hover:border-border-default hover:text-text-primary lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border-default bg-bg-card text-text-secondary transition-colors hover:border-border-strong hover:text-text-primary lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -146,11 +141,11 @@ export function Navbar() {
           <motion.nav
             id="mobile-nav"
             aria-label="Mobile"
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
+            exit={{ opacity: 0, y: -6 }}
             transition={{ duration: motionTokens.duration.fast, ease: motionTokens.ease.outExpo }}
-            className="border-t border-border-subtle bg-bg-secondary/95 px-5 py-4 backdrop-blur-md lg:hidden"
+            className="border-t border-border-default bg-bg-card px-5 py-4 lg:hidden"
           >
             <Container className="px-0">
               <ul className="flex flex-col gap-1">
@@ -162,22 +157,22 @@ export function Navbar() {
                         href={item.href}
                         aria-current={isActive ? 'page' : undefined}
                         onClick={() => setMobileOpen(false)}
-                        className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                        className={`flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${
                           isActive
-                            ? 'bg-bg-card text-text-primary border border-accent-violet/30'
-                            : 'text-text-secondary hover:bg-white/[0.04] hover:text-text-primary'
+                            ? 'bg-bg-sage text-text-primary border border-border-strong'
+                            : 'text-text-secondary hover:bg-bg-secondary hover:text-text-primary'
                         }`}
                       >
                         <span>{item.label}</span>
                         {isActive && (
-                          <span className="h-1.5 w-1.5 rounded-full bg-accent-cyan" aria-hidden="true" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
                         )}
                       </a>
                     </li>
                   );
                 })}
               </ul>
-              <div className="mt-4 border-t border-border-subtle pt-4">
+              <div className="mt-4 border-t border-border-default pt-4">
                 <Button
                   variant="primary"
                   size="md"
@@ -193,6 +188,6 @@ export function Navbar() {
           </motion.nav>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

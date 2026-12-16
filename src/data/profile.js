@@ -8,6 +8,7 @@ export const profile = {
   phone: '+91 70204 83701',
   graduationYear: 2027,
   resumePath: '/resume.pdf',
+  avatarPath: '/profile.jpg',
   status: {
     show: true,
     isAvailable: false, // Set to true when actively open to roles/internships

@@ -1,6 +1,4 @@
 import { MotionConfig } from 'framer-motion';
-import { AmbientBackground } from './components/layout/AmbientBackground';
-import { CursorGlow } from './components/ui/CursorGlow';
 import { ScrollProgress } from './components/ui/ScrollProgress';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -16,12 +14,10 @@ import { Contact } from './components/sections/Contact';
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen flex flex-col overflow-x-clip bg-bg-primary text-text-primary">
-        <AmbientBackground />
-        <CursorGlow />
+      <div className="min-h-screen flex flex-col overflow-x-clip bg-bg-primary text-text-primary">
         <ScrollProgress />
         <Navbar />
-        <main id="main-content" tabIndex={-1} className="relative z-10 flex-1">
+        <main id="main-content" tabIndex={-1} className="flex-1">
           <Hero />
           <About />
           <Skills />
