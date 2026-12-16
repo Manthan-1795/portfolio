@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color Palette — Deep Navy & Layered Indigo Surfaces */
+  --color-bg-primary: #0B1020;
+  --color-bg-secondary: #11182B;
+  --color-bg-card: #171F35;
+  --color-bg-elevated: #1E2844;
+
+  /* Color Palette — Text */
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #AAB4C8;
+  --color-text-muted: #7C88A1;
+
+  /* Color Palette — Borders */
+  --color-border-subtle: rgba(148, 163, 184, 0.12);
+  --color-border-default: rgba(148, 163, 184, 0.2);
+  --color-border-strong: rgba(148, 163, 184, 0.34);
+
+  /* Color Palette — Harmonious Accents */
+  --color-accent-violet: #8B5CF6;
+  --color-accent-indigo: #6366F1;
+  --color-accent-blue: #3B82F6;
+  --color-accent-cyan: #22D3EE;
+  --color-accent-lavender: #C4B5FD;
+
+  /* Typography */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+
+  /* Shadows & Layered Depth */
+  --shadow-card: 0 2px 6px rgba(5, 8, 20, 0.45), 0 14px 32px -10px rgba(5, 8, 20, 0.55);
+  --shadow-card-hover: 0 6px 16px rgba(5, 8, 20, 0.55), 0 22px 44px -12px rgba(11, 16, 32, 0.75), 0 0 0 1px rgba(139, 92, 246, 0.32);
+  --shadow-glow-violet: 0 0 36px -8px rgba(139, 92, 246, 0.42);
+  --shadow-glow-blue: 0 0 36px -8px rgba(59, 130, 246, 0.38);
+  --shadow-glow-cyan: 0 0 30px -8px rgba(34, 211, 238, 0.32);
+
+  /* Motion Timing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 460ms;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  /* Accessible keyboard focus indicator (WCAG 2.4.7 / 1.4.11) */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-accent-cyan);
+    outline-offset: 3px;
+  }
+
+  /* Skip link & visually hidden utility */
+  .skip-link:where(:not(:focus-within, :active)),
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .skip-link:focus-visible {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.625rem 1rem;
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-elevated);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-strong);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+}
+
+/* Soft architectural grid */
+.bg-soft-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle dot-grid texture */
+.bg-subtle-grid {
+  background-image: radial-gradient(rgba(196, 181, 253, 0.1) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Fine SVG noise overlay */
+.bg-fine-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Gradient section divider */
+.section-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(139, 92, 246, 0.35) 30%,
+    rgba(59, 130, 246, 0.4) 50%,
+    rgba(34, 211, 238, 0.3) 70%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
