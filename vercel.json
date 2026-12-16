@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|resume\\.pdf|profile\\.jpg|favicon\\.svg|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/((?!api/|assets/|projects/|resume\\.pdf|profile\\.jpg|favicon\\.svg|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ],

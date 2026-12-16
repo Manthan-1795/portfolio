@@ -5,7 +5,7 @@ export const projects = [
     title: 'Electro Flux',
     subtitle: 'Industrial B2B Equipment Platform & CMS',
     architecture: 'React 18 · Firebase · Cloudinary',
-    image: null, // Replace with '/projects/electro-flux.png' when a screenshot is added
+    image: '/projects/electro-flux.jpg',
     shortDescription:
       'An industrial B2B platform for showcasing equipment, managing enquiries and streamlining product-related workflows.',
     description:
@@ -53,7 +53,7 @@ export const projects = [
     title: 'Prompt Doctor',
     subtitle: 'AI Prompt Diagnosis & Optimization Platform',
     architecture: 'React 19 · Express · MySQL · Groq (openai/gpt-oss-120b)',
-    image: null,
+    image: '/projects/prompt-doctor.png',
     shortDescription:
       'An AI-powered platform that diagnoses prompts, identifies weaknesses and recommends improvements.',
     description:
@@ -102,7 +102,7 @@ export const projects = [
     title: 'LibraNet',
     subtitle: 'Smart Library Management System',
     architecture: 'MERN Stack · Redux Toolkit · MongoDB',
-    image: null,
+    image: '/projects/libranet.jpg',
     shortDescription:
       'A full-stack library management system for book inventory, borrowing, returns and user management.',
     description:
@@ -151,7 +151,7 @@ export const projects = [
     title: 'E-Learn',
     subtitle: 'Role-Based Online Learning Platform',
     architecture: 'React 19 · Express 5 · MySQL',
-    image: null,
+    image: '/projects/e-learn.jpg',
     shortDescription:
       'A role-based online learning platform for managing courses, enrollments and video lessons.',
     description:

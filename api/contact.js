@@ -119,7 +119,7 @@ export default async function handler(req, res) {
   }
 
   // Honeypot spam trap: bots that fill hidden fields are silently accepted without sending email
-  if (typeof body.website === 'string' && body.website.trim().length > 0) {
+  if (typeof body.hp_field === 'string' && body.hp_field.trim().length > 0) {
     return res.status(200).json({ ok: true, message: 'Message received.' });
   }
 

@@ -27,7 +27,7 @@ const initialForm = {
   email: '',
   subject: '',
   message: '',
-  website: '', // honeypot
+  hp_field: '', // honeypot (non-autofill name)
 };
 
 function validateForm(values) {
@@ -233,16 +233,21 @@ export function Contact() {
                 transition={{ duration: 0.2 }}
                 className="space-y-5"
               >
-                {/* Honeypot field for bot/spam protection */}
-                <div className="visually-hidden" aria-hidden="true">
-                  <label htmlFor="contact-website">Website</label>
+                {/* Honeypot field for bot/spam protection (ignored by password managers & autofill) */}
+                <div
+                  aria-hidden="true"
+                  style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden', opacity: 0 }}
+                >
+                  <label htmlFor="contact-hp-field">Leave this field empty</label>
                   <input
-                    id="contact-website"
-                    name="website"
+                    id="contact-hp-field"
+                    name="hp_field"
                     type="text"
                     tabIndex={-1}
-                    autoComplete="off"
-                    value={form.website}
+                    autoComplete="new-password"
+                    data-lpignore="true"
+                    data-1p-ignore="true"
+                    value={form.hp_field}
                     onChange={handleChange}
                   />
                 </div>

@@ -11,10 +11,10 @@ export const achievements = [
   },
   {
     id: 'leetcode-problems',
-    title: '74+ LeetCode Problems Solved',
+    title: '91+ LeetCode Problems Solved',
     category: 'Data Structures & Algorithms',
     detail: 'Consistent practice across arrays, trees, graphs, dynamic programming, and SQL.',
-    metric: '74+ Solved',
+    metric: '91+ Solved',
     icon: 'Code2',
     accent: 'violet',
     href: 'https://leetcode.com/u/manthank17/',
