@@ -56,21 +56,22 @@ function resolveCorsOrigin(req) {
   const origin = req.headers.origin;
   if (!origin) return null;
 
+  const normalizedOrigin = origin.replace(/\/+$/, '');
+  const forwardedHost = req.headers['x-forwarded-host'];
+  const host = (typeof forwardedHost === 'string' && forwardedHost.split(',')[0].trim()) || req.headers.host;
+
+  // Always allow same-origin requests (covers production, custom domains, and Vercel preview URLs)
+  if (host && (normalizedOrigin === `https://${host}` || normalizedOrigin === `http://${host}`)) {
+    return origin;
+  }
+
   const allowedEnv = process.env.ALLOWED_ORIGINS || '';
   const allowedList = allowedEnv
     .split(',')
-    .map((item) => item.trim())
+    .map((item) => item.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
-  if (allowedList.length === 0) {
-    const host = req.headers.host;
-    if (host && (origin === `https://${host}` || origin === `http://${host}`)) {
-      return origin;
-    }
-    return false;
-  }
-
-  return allowedList.includes(origin) ? origin : false;
+  return allowedList.includes(normalizedOrigin) ? origin : false;
 }
 
 export default async function handler(req, res) {
